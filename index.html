@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Bubuuu, I'm Sorry 💖</title>
+<style>
+  body {
+    background: linear-gradient(120deg, #fde4f0, #fff8fb);
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    text-align: center;
+    padding: 40px 20px;
+    margin: 0;
+    overflow-x: hidden;
+    cursor: none; /* Hide default cursor for custom heart cursor */
+  }
+
+  /* Custom cursor heart */
+  .cursor-heart {
+    position: fixed;
+    font-size: 25px;
+    pointer-events: none;
+    color: #ff007f;
+    transform: translate(-50%, -50%);
+    animation: floatUp 2s ease-out forwards;
+  }
+
+  h1 {
+    font-size: 52px;
+    color: #e60073;
+    margin-bottom: 20px;
+    animation: letterAppear 2s ease forwards;
+    opacity: 0;
+  }
+
+  @keyframes letterAppear {
+    from { opacity: 0; letter-spacing: 15px; }
+    to { opacity: 1; letter-spacing: 0px; }
+  }
+
+  #apology {
+    font-size: 22px;
+    color: #550022;
+    max-width: 800px;
+    margin: 20px auto;
+    line-height: 1.6;
+    min-height: 150px;
+  }
+
+  img {
+    width: 200px;
+    border-radius: 20px;
+    margin: 20px auto;
+    display: block;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+  }
+
+  button {
+    background: #ff99cc;
+    border: none;
+    padding: 15px 28px;
+    font-size: 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin: 15px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  button:hover {
+    transform: scale(1.15);
+    box-shadow: 0px 8px 15px rgba(0,0,0,0.2);
+  }
+
+  .heart, .sparkle {
+    position: fixed;
+    top: -50px;
+    font-size: 22px;
+    pointer-events: none;
+    animation: rise 5s linear infinite;
+  }
+  .heart { color: #ff007f; }
+  .sparkle { color: #ffd700; }
+
+  @keyframes rise {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-900px) scale(1.5); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<h1>My Bubuuu, I’m Sorry 💖</h1>
+
+<div id="apology"></div>
+
+<img src="https://i.postimg.cc/3NxVYvZ6/cute-couple.png" alt="Bubuuu Cute">
+
+<button onclick="forgiveBubuuu()">Forgive Me 💌</button>
+<button onclick="surpriseBubuuu()">Surprise Me 🎁</button>
+
+<audio id="bgMusic" autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  // Typing effect for apology paragraph
+  const apologyText = "My sweetest bubuuu, I know sometimes I can be too possessive and overwhelming, but every bit of it comes from a place of love and care. I never want anyone to hurt you or make you feel less than the amazing soul that you are. You are my heart, my joy, my everything, and every moment apart from your smile feels incomplete. I promise to cherish you endlessly, be gentle, patient, and always keep your happiness close to mine. Please forgive me, my love. I will spend every day making sure you feel loved, safe, and adored because you deserve the world and more. ❤️";
+  const apologyDiv = document.getElementById('apology');
+  let i = 0;
+  function typeApology() {
+    if (i < apologyText.length) {
+      apologyDiv.innerHTML += apologyText.charAt(i);
+      i++;
+      setTimeout(typeApology, 30);
+    }
+  }
+  typeApology();
+
+  // Forgive button with long pampering messages
+  function forgiveBubuuu() {
+    const messages = [
+      "Thank you my love 😭💖 You’re the most precious part of my life. I will always protect your heart and make you feel loved every moment. Forever yours! 💕",
+      "My darling bubuuu, your happiness is my only goal. I promise to always cherish, respect, and pamper you endlessly. You mean the world to me ❤️",
+      "I can’t express how much I love you, my sweet bubuuu. Every heartbeat of mine belongs to you, and I promise to always make you smile and feel loved 💖"
+    ];
+    alert(messages[Math.floor(Math.random() * messages.length)]);
+    launchConfetti();
+  }
+
+  // Surprise button with longer cute messages
+  function surpriseBubuuu() {
+    const surprises = [
+      "You are my shining star, my endless happiness, my reason to smile every day 😘💖",
+      "Every moment with you is a treasure. I’ll love, protect, and pamper you endlessly, my sweet bubuuu ❤️✨",
+      "You make my heart skip beats, my soul sing, and my life brighter than the sun ☀️💞",
+      "No one could ever replace your beautiful soul. You are my forever love, my bubuuu, my heart 💘💖"
+    ];
+    alert(surprises[Math.floor(Math.random() * surprises.length)]);
+    createHearts(30);
+    createSparkles(15);
+  }
+
+  // Floating hearts continuously
+  setInterval(() => {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.textContent = '💖';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }, 300);
+
+  // Floating sparkles continuously
+  setInterval(() => {
+    const sparkle = document.createElement('div');
+    sparkle.className = 'sparkle';
+    sparkle.style.left = Math.random() * window.innerWidth + 'px';
+    sparkle.textContent = '✨';
+    document.body.appendChild(sparkle);
+    setTimeout(() => sparkle.remove(), 5000);
+  }, 500);
+
+  // Confetti for forgive button
+  function launchConfetti() {
+    for (let i=0; i<80; i++){
+      const c = document.createElement('div');
+      c.className = 'heart';
+      c.style.left = Math.random() * window.innerWidth + 'px';
+      c.textContent = '💖';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 4000);
+    }
+  }
+
+  // Hearts & sparkles for surprise button
+  function createHearts(num){
+    for(let i=0;i<num;i++){
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.textContent = '💖';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+  }
+  function createSparkles(num){
+    for(let i=0;i<num;i++){
+      const sparkle = document.createElement('div');
+      sparkle.className = 'sparkle';
+      sparkle.style.left = Math.random() * window.innerWidth + 'px';
+      sparkle.textContent = '✨';
+      document.body.appendChild(sparkle);
+      setTimeout(() => sparkle.remove(), 5000);
+    }
+  }
+
+  // Custom cursor heart
+  document.addEventListener('mousemove', (e)=>{
+    const heart = document.createElement('div');
+    heart.className = 'cursor-heart';
+    heart.style.left = e.clientX + 'px';
+    heart.style.top = e.clientY
